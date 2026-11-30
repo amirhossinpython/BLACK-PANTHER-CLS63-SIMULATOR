@@ -257,15 +257,6 @@ Potential future improvements:
 
 ---
 
-## 📜 License
-
-The overall project source-code license has not yet been established.
-
-Third-party models retain their individual licenses, including CC BY-SA 4.0 and CC BY 4.0.
-
-Redistribution and licensing permissions must be confirmed before public release.
-
----
 
 ## 🐆 BLACK PANTHER
 
