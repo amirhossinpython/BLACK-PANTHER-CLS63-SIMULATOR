@@ -1,0 +1,6 @@
+Car model used by the game: assets/cars/cls63.glb
+Title:    Mersedes CLS 63 | www.vecarz.com
+Author:   Nic (https://sketchfab.com/heynic)
+Source:   https://sketchfab.com/3d-models/mersedes-cls-63-wwwvecarzcom-a5e6b676eb484211bf13d9fa48bb2c51
+Licence:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+Changes:  none to the file; the game scales, positions and merges parts at run time and adjusts paint/reflection settings (see CREDITS.md).

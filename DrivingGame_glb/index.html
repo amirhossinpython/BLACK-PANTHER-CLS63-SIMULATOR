@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Black Panther | CLS 63 AMG Simulator 0.2</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Babylon.js core from the official CDN (global BABYLON). Loaded before the ES modules run. -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>   <!-- glTF loader for the CLS 63 AMG model -->
+</head>
+<body>
+  <canvas id="renderCanvas" tabindex="0"></canvas>
+
+  <div id="hud" class="hidden">
+    <span id="fps">-- FPS</span>
+    <span id="hint">Esc to pause</span>
+  </div>
+
+  <div id="dash" class="hidden" aria-label="Dashboard">
+    <div class="dash-top">
+      <span id="dashMode">chase</span>
+      <span class="flags">
+        <b id="flagBrake">BRAKE</b><b id="flagHand">HANDBRAKE</b><b id="flagLimit">LIMIT</b><b id="flagMuted">MUTED</b>
+      </span>
+    </div>
+    <div class="dash-main">
+      <div class="gear"><span id="dashGear">D1</span></div>
+      <div class="speed"><span id="dashSpeed">0</span><small>km/h</small></div>
+    </div>
+    <div class="rpm"><div id="dashRpmFill"></div></div>
+  </div>
+
+  <section id="loading" class="overlay">
+    <div class="panel">
+      <h1>Black Panther <span class="ver">CLS 63 AMG · 0.2</span></h1>
+      <div class="bar"><div id="barFill"></div></div>
+      <p id="loadText">Starting…</p>
+    </div>
+  </section>
+
+  <section id="start" class="overlay hidden">
+    <div class="panel">
+      <h1>Black Panther <span class="ver">CLS 63 AMG · 0.2</span></h1>
+      <p class="lead">Drive the CLS 63 AMG down the test road. The road loops, so you can keep going. Press C for the cockpit view.</p>
+      <h2>Driving</h2>
+      <dl class="keys">
+        <dt>W / ↑</dt><dd>Accelerate</dd>
+        <dt>S / ↓</dt><dd>Brake, then reverse</dd>
+        <dt>A D / ← →</dt><dd>Steer</dd>
+        <dt>Space</dt><dd>Handbrake (slide the rear)</dd>
+        <dt>C</dt><dd>Exterior view / cockpit view</dd>
+        <dt>F</dt><dd>Free camera on / off (Stage 1)</dd>
+        <dt>R</dt><dd>Reset the car to the start</dd>
+        <dt>M</dt><dd>Mute / unmute</dd>
+        <dt>Esc or P</dt><dd>Pause</dd>
+      </dl>
+      <h2>Free camera (press F)</h2>
+      <dl class="keys">
+        <dt>Mouse</dt><dd>Look around</dd>
+        <dt>W A S D</dt><dd>Move</dd>
+        <dt>Q / E</dt><dd>Down / up</dd>
+        <dt>Shift</dt><dd>Move faster</dd>
+        <dt>Mouse wheel</dt><dd>Zoom</dd>
+        <dt>R</dt><dd>Reset camera</dd>
+      </dl>
+      <p class="lead" style="font-size:0.72rem;opacity:0.65;margin:0.9rem 0 0.4rem">Car model: “Mersedes CLS 63 | www.vecarz.com” by Nic (sketchfab.com/heynic), licensed CC BY-SA 4.0. Changes: scaled, repositioned, materials adjusted. See CREDITS.md.</p>
+      <button id="startBtn" class="primary" type="button">Start</button>
+    </div>
+  </section>
+
+  <section id="pause" class="overlay hidden">
+    <div class="panel">
+      <h1>Paused</h1>
+      <label class="field">
+        <span>Camera sensitivity <output id="sensValue">1.0</output></span>
+        <input id="sens" type="range" min="0.3" max="3" step="0.1" value="1">
+      </label>
+      <label class="field">
+        <span>Render resolution</span>
+        <select id="res">
+          <option value="720" selected>1280×720 (recommended)</option>
+          <option value="native">Native screen resolution</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Sound volume <output id="volValue">70%</output></span>
+        <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7">
+      </label>
+      <button id="resumeBtn" class="primary" type="button">Resume</button>
+    </div>
+  </section>
+
+  <section id="error" class="overlay hidden" role="alert">
+    <div class="panel">
+      <h1>Something went wrong</h1>
+      <p id="errorText"></p>
+      <button id="reloadBtn" class="primary" type="button">Reload</button>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

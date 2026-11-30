@@ -1,0 +1,84 @@
+/* Driving Simulator 0.1 - UI styles. No blur/backdrop effects: they are costly on integrated GPUs. */
+:root {
+  --graphite: #14161a;
+  --panel: rgba(20, 22, 26, 0.88);
+  --silver: #e4e8ec;
+  --muted: #98a1ab;
+  --signal: #d4232a;      /* taillight red */
+  --signal-hover: #ea3a41;
+  --line: rgba(228, 232, 236, 0.16);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--graphite);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--silver); }
+#renderCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+
+.hidden { display: none !important; }
+
+.overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 1rem; background: rgba(8, 10, 14, 0.45); }
+#loading { background: var(--graphite); }
+
+.panel { width: min(30rem, 100%); max-height: 100%; overflow: auto; padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+h1 { margin: 0 0 1rem; font-size: clamp(1.5rem, 4.5vw, 2rem); font-weight: 600; letter-spacing: -0.02em; }
+.ver { font-weight: 300; color: var(--muted); }
+.lead { margin: 0 0 1.25rem; line-height: 1.5; color: var(--muted); max-width: 40ch; }
+
+.keys { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.25rem; margin: 0 0 1.5rem; font-size: 0.95rem; }
+.keys dt { color: var(--silver); font-weight: 600; }
+.keys dd { margin: 0; color: var(--muted); }
+
+button.primary { width: 100%; padding: 0.85rem 1rem; font: inherit; font-weight: 600; font-size: 1.05rem;
+  color: #fff; background: var(--signal); border: 0; border-radius: 4px; cursor: pointer; }
+button.primary:hover { background: var(--signal-hover); }
+button.primary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--silver); outline-offset: 2px; }
+
+.field { display: block; margin-bottom: 1.25rem; }
+.field > span { display: flex; justify-content: space-between; margin-bottom: 0.4rem; color: var(--muted); font-size: 0.95rem; }
+.field output { color: var(--silver); }
+.field input[type="range"] { width: 100%; accent-color: var(--signal); }
+.field select { width: 100%; padding: 0.55rem; font: inherit; color: var(--silver); background: #1d2025; border: 1px solid var(--line); border-radius: 4px; }
+
+.bar { height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 3px; overflow: hidden; }
+#barFill { width: 0; height: 100%; background: var(--signal); transition: width 0.2s ease-out; }
+#loadText, #errorText { margin: 0.75rem 0 0; color: var(--muted); line-height: 1.5; }
+#errorText { margin-bottom: 1.25rem; }
+
+#hud { position: fixed; top: 0.6rem; left: 0.6rem; display: flex; gap: 0.75rem; padding: 0.3rem 0.65rem;
+  font-size: 0.85rem; background: rgba(20, 22, 26, 0.6); border-radius: 4px; pointer-events: none; }
+#hud #hint { color: var(--muted); }
+#fps.good { color: #7fe08f; } #fps.ok { color: #f2c94c; } #fps.bad { color: #ff7a7a; }
+
+@media (max-height: 520px) { .keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { #barFill { transition: none; } }
+
+/* ---------------------------------------------------------------------------------------------
+   Stage 2: start-screen headings and the driving dashboard. Flat colours only (no blur or shadows).
+   --------------------------------------------------------------------------------------------- */
+h2 { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+#start .panel { width: min(34rem, 100%); }
+#start .keys { margin-bottom: 1.1rem; }
+
+#dash { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); width: min(26rem, calc(100% - 1.5rem));
+  padding: 0.6rem 0.9rem 0.7rem; background: rgba(20, 22, 26, 0.72); border: 1px solid var(--line); border-radius: 6px;
+  pointer-events: none; font-variant-numeric: tabular-nums; }
+#dash .dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.2rem;
+  font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+#dash .flags { display: flex; gap: 0.4rem; }
+#dash .flags b { font-weight: 600; font-size: 0.68rem; padding: 0.05rem 0.35rem; border-radius: 3px; color: #5d646c; border: 1px solid #3a3f46; }
+#dash .flags b.on { color: #fff; border-color: transparent; }
+#flagBrake.on { background: var(--signal); }
+#flagHand.on { background: #e08a1e; }
+#flagLimit.on { background: #3b78d8; }
+#flagMuted.on { background: #5d646c; }
+#dash .dash-main { display: flex; align-items: flex-end; justify-content: space-between; }
+#dash .gear { font-size: 1.6rem; font-weight: 600; color: var(--silver); min-width: 4rem; }
+#dash .speed { display: flex; align-items: baseline; gap: 0.35rem; }
+#dash .speed span { font-size: 3rem; font-weight: 600; line-height: 1; color: #fff; }
+#dash .speed small { font-size: 0.85rem; color: var(--muted); }
+#dash .rpm { height: 8px; margin-top: 0.45rem; background: rgba(255, 255, 255, 0.1); border-radius: 4px; overflow: hidden; }
+#dashRpmFill { width: 0; height: 100%; background: var(--silver); }
+#dashRpmFill.red { background: var(--signal); }
+
+@media (max-height: 520px) { #dash .speed span { font-size: 2rem; } #dash .gear { font-size: 1.2rem; } }

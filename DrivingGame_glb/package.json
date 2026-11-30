@@ -1,0 +1,11 @@
+{
+  "name": "black-panther-cls63-simulator",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Black Panther | CLS 63 AMG Simulator (Babylon.js). The game itself needs no build step: serve this folder and open index.html.",
+  "scripts": {
+    "test": "node tests/run.mjs && node tests/glb/carModel.test.mjs",
+    "serve": "python3 -m http.server 8000"
+  }
+}
