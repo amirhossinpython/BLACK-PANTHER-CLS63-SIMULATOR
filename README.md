@@ -223,7 +223,7 @@ The project integrates third-party 3D assets.
 
 **Active Vehicle Model**
 
-- Title: Mersedes CLS 63 | www.vecarz.com
+- Title: Mersedes CLS 63 | https://sketchfab.com/
 - Creator: Nic
 - Source: Sketchfab
 - License: CC BY-SA 4.0
@@ -241,22 +241,7 @@ See [CREDITS.md](CREDITS.md) and [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md
 
 ---
 
-## 📚 Documentation
 
-| Document | Description |
-|---|---|
-| [Technical Overview](docs/TECHNICAL_OVERVIEW.md) | Architecture and technical implementation |
-| [Project Structure](docs/PROJECT_STRUCTURE.md) | Directory and source-file guide |
-| [Controls](docs/CONTROLS.md) | Complete control reference |
-| [Installation](docs/INSTALLATION.md) | Setup and launch instructions |
-| [Gameplay Features](docs/GAMEPLAY_FEATURES.md) | Implemented gameplay systems |
-| [Asset Licenses](docs/ASSET_LICENSES.md) | Third-party asset licensing |
-| [Development](docs/DEVELOPMENT.md) | Developer guide |
-| [Credits](CREDITS.md) | Creators and acknowledgements |
-
----
-
-## 🛠️ Development Roadmap
 
 Potential future improvements:
 
