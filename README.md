@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/PROJECT-BLACK%20PANTHER-111111?style=for-the-badge&logo=github&logoColor=white" alt="Project">
   <img src="https://img.shields.io/badge/ENGINE-BABYLON.JS-EA4C89?style=for-the-badge" alt="Babylon.js">
   <img src="https://img.shields.io/badge/PLATFORM-WEB-2563EB?style=for-the-badge" alt="Web">
-  <img src="https://img.shields.io/badge/VERSION-0.2.0-16A34A?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/VERSION-1.0.0-16A34A?style=for-the-badge" alt="Version">
 </p>
 
 ---
