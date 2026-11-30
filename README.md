@@ -1,4 +1,11 @@
-# 🐆 BLACK PANTHER
+#  BLACK PANTHER
+## 📥 Download
+
+Download the latest version of BLACK PANTHER — CLS 63 AMG Simulator:
+
+[![Download](https://img.shields.io/badge/Download-v1.0.0-black?style=for-the-badge&logo=github)](https://github.com/amirhossinpython/BLACK-PANTHER-CLS63-SIMULATOR/releases/tag/v1.0.0)
+
+Visit the Releases page to download the game.
 ### CLS 63 AMG — 3D Driving Simulator
 
 <p align="center">
